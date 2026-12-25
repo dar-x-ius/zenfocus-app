@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<th:block th:insert="~{fragments/fragments :: header('Leaderboard | Productivity')}"></th:block>
+<link rel="stylesheet" th:href="@{/css/transitions.css}">
+</head>
+<body class="bg-gray-50 dark:bg-slate-900 min-h-screen antialiased flex flex-col transition-colors duration-300">
+
+	<nav th:replace="~{fragments/fragmentsNavBar :: main-nav}"></nav>
+
+	<main class="flex-1 max-w-4xl w-full mx-auto p-6 lg:p-12 flex flex-col">
+		<section class="master-card p-0 overflow-hidden">
+			<div class="p-8 border-b border-gray-100 dark:border-slate-700 bg-gradient-to-r from-brand to-brandDark text-white transition-colors duration-300">
+				<h2 class="text-4xl font-black tracking-tight mb-2">Leaderboard</h2>
+				<p class="font-bold text-brandLight">See who is the most productive.</p>
+			</div>
+			
+			<div class="p-0">
+				<div th:if="${#lists.isEmpty(leaderboard)}" class="text-center py-16">
+					<p class="text-gray-400 dark:text-gray-500 font-bold text-lg">No data available yet.</p>
+				</div>
+				
+				<table th:unless="${#lists.isEmpty(leaderboard)}" class="w-full text-left border-collapse">
+					<thead>
+						<tr class="bg-gray-50 dark:bg-slate-800 border-b border-gray-100 dark:border-slate-700 transition-colors duration-300">
+							<th class="py-4 px-8 text-xs font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">Rank</th>
+							<th class="py-4 px-8 text-xs font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest">User</th>
+							<th class="py-4 px-8 text-xs font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest text-right">Tasks Completed</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr th:each="entry, iterStat : ${leaderboard}" 
+						    class="border-b border-gray-50 dark:border-slate-700 hover:bg-red-50/30 dark:hover:bg-slate-700 transition-colors group">
+							<td class="py-6 px-8">
+								<div class="flex items-center justify-center w-8 h-8 rounded-full font-black text-sm"
+								     th:classappend="${iterStat.index == 0} ? 'bg-yellow-100 dark:bg-yellow-900/50 text-yellow-600 dark:text-yellow-500' : 
+								                     (${iterStat.index == 1} ? 'bg-gray-200 dark:bg-gray-700 text-gray-600 dark:text-gray-400' : 
+								                     (${iterStat.index == 2} ? 'bg-orange-100 dark:bg-orange-900/50 text-orange-600 dark:text-orange-500' : 'text-gray-400 dark:text-gray-500'))">
+									<span th:text="${iterStat.count}"></span>
+								</div>
+							</td>
+							<td class="py-6 px-8">
+								<div class="flex items-center gap-4">
+									<div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brandDark flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:scale-110 transition-transform">
+										<span th:text="${#strings.length(entry.username) >= 2 ? #strings.substring(entry.username, 0, 2).toUpperCase() : entry.username.toUpperCase()}">UN</span>
+									</div>
+									<span class="font-bold text-gray-900 dark:text-gray-100" th:text="${entry.username}">Username</span>
+								</div>
+							</td>
+							<td class="py-6 px-8 text-right">
+								<span class="inline-flex items-center justify-center px-4 py-2 bg-gray-100 dark:bg-slate-800 text-gray-900 dark:text-white font-black rounded-lg text-lg group-hover:bg-white dark:group-hover:bg-slate-600 group-hover:text-brand dark:group-hover:text-brandLight group-hover:shadow-sm transition-all" th:text="${entry.completedTasks}">
+									0
+								</span>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+	<script th:src="@{/js/page_transitions.js}"></script>
+</body>
+</html>

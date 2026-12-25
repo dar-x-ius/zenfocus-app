@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<th:block th:insert="~{fragments/fragments :: header('Login | Access')}"></th:block>
+<link rel="stylesheet" th:href="@{/css/transitions.css}">
+</head>
+<body class="bg-gray-50 h-screen overflow-hidden antialiased flex flex-col">
+
+	<!-- Title Bar -->
+	<nav th:replace="~{fragments/fragmentsTitleBar :: title-bar}"></nav>
+
+	<div class="flex-1 flex flex-col md:flex-row w-full overflow-hidden">
+		<div class="hidden md:flex md:w-1/2 bg-brand dark:bg-slate-800 items-center justify-center p-12 relative overflow-hidden transition-colors duration-300">
+			<div class="relative z-10 max-w-md text-white">
+				<h1 class="text-7xl font-black tracking-tighter leading-none mb-4">LOGIN.</h1>
+				<p class="text-white/80 text-xl font-bold leading-relaxed">Enter
+					your credentials to access the secure area of the platform.</p>
+				<div class="mt-6 h-1.5 w-16 bg-white rounded-full"></div>
+			</div>
+			<div
+				class="absolute -bottom-20 -left-20 w-96 h-96 bg-brandDark rounded-full blur-3xl opacity-40"></div>
+		</div>
+
+		<div class="w-full md:w-1/2 flex items-center justify-center p-8 lg:p-16 bg-white dark:bg-slate-900 transition-colors duration-300 overflow-y-auto">
+			<div class="w-full max-w-lg master-card">
+				<div th:if="${message}"
+					class="mb-6 p-4 bg-brand/10 border-l-8 border-brand text-brandDark rounded-r-xl font-bold text-sm">
+					<p th:text="${message}"></p>
+				</div>
+
+				<form th:action="@{/user/validate}" onsubmit="return formSubmit()"
+					method="post" class="space-y-6">
+					
+					<div class="master-form-group">
+						<label class="master-label">Email Address</label>
+						<input type="email" id="email" name="email" class="master-input" placeholder="user@domain.com" />
+						<p id="emailError" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Password</label>
+						<input type="password" id="password" name="password" class="master-input" placeholder="*********" />
+						<p id="passwordError" class="master-error"></p>
+					</div>
+
+					<div class="pt-4 flex flex-col gap-4">
+						<button type="submit" class="master-btn-primary">
+							Access Account
+						</button>
+						<a th:href="@{/user/registration}" class="master-link-btn">
+							Don't have an account? Register
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<script th:src="@{/js/page_transitions.js}"></script>
+	<script th:src="@{/js/validate_input.js}"></script>
+</body>
+</html>

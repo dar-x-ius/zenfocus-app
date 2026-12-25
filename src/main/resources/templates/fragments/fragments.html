@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+
+<head th:fragment="header(title)">
+<meta charset="ISO-8859-1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title th:text="${title}">Base Title</title>
+
+<link rel="stylesheet" th:href="@{/css/master.css}">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+	tailwind.config = {
+		darkMode: 'class',
+		theme : {
+			extend : {
+				colors : {
+					brand : '#ef6055', /* Your primary red */
+					brandDark : '#d94d42', /* Darker shade for hover states */
+					brandLight : '#f28077' /* Lighter shade for accents */
+				}
+			}
+		}
+	}
+	
+	if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+		document.documentElement.classList.add('dark');
+	} else {
+		document.documentElement.classList.remove('dark');
+	}
+</script>
+</head>
+
+<body>
+</body>
+</html>

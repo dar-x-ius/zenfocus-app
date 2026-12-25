@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<body>
+	<!-- Base Parameterized Title Bar -->
+	<nav th:fragment="title-bar-base (navLinks, navLogout)" class="sticky top-0 z-50 bg-brand text-white shadow-lg dark:bg-slate-900 transition-colors duration-300 backdrop-blur-sm">
+		<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+			
+			<!-- Logo (Always Present) -->
+			<div class="flex items-center gap-2">
+				<div class="w-8 h-8 bg-white text-brand rounded-lg flex items-center justify-center font-black dark:bg-brand dark:text-white transition-colors duration-300">Z</div>
+				<span class="font-black tracking-tighter text-xl italic">ZENFOCUS</span>
+			</div>
+
+			<!-- Dynamic Links Insertion -->
+			<th:block th:if="${navLinks != null}">
+				<th:block th:replace="${navLinks}"></th:block>
+			</th:block>
+
+			<!-- Theme Toggle & Dynamic Logout -->
+			<div class="flex items-center gap-4">
+				
+				<!-- Theme Toggle (Always Present) -->
+				<button id="themeToggle" class="p-2 rounded-xl bg-brandDark hover:bg-white hover:text-brand transition-all dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-brandLight flex items-center justify-center" aria-label="Toggle Dark Mode">
+					<svg id="themeToggleLightIcon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+					<svg id="themeToggleDarkIcon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+				</button>
+			
+				<!-- Dynamic Logout Insertion -->
+				<th:block th:if="${navLogout != null}">
+					<th:block th:replace="${navLogout}"></th:block>
+				</th:block>
+			</div>
+			
+			<!-- Theme Toggle Script -->
+			<script>
+				var themeToggleDarkIcon = document.getElementById('themeToggleDarkIcon');
+				var themeToggleLightIcon = document.getElementById('themeToggleLightIcon');
+
+				if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+					themeToggleLightIcon.classList.remove('hidden');
+				} else {
+					themeToggleDarkIcon.classList.remove('hidden');
+				}
+
+				var themeToggleBtn = document.getElementById('themeToggle');
+
+				themeToggleBtn.addEventListener('click', function() {
+					themeToggleDarkIcon.classList.toggle('hidden');
+					themeToggleLightIcon.classList.toggle('hidden');
+
+					if (localStorage.getItem('theme')) {
+						if (localStorage.getItem('theme') === 'light') {
+							document.documentElement.classList.add('dark');
+							localStorage.setItem('theme', 'dark');
+						} else {
+							document.documentElement.classList.remove('dark');
+							localStorage.setItem('theme', 'light');
+						}
+					} else {
+						if (document.documentElement.classList.contains('dark')) {
+							document.documentElement.classList.remove('dark');
+							localStorage.setItem('theme', 'light');
+						} else {
+							document.documentElement.classList.add('dark');
+							localStorage.setItem('theme', 'dark');
+						}
+					}
+				});
+			</script>
+		</div>
+	</nav>
+
+	<!-- Plain title bar wrapper for login/register pages -->
+	<th:block th:fragment="title-bar">
+		<nav th:replace="~{fragments/fragmentsTitleBar :: title-bar-base(null, null)}"></nav>
+	</th:block>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<head>
+<th:block th:insert="~{fragments/fragments :: header('User Registration')}"></th:block>
+<link rel="stylesheet" th:href="@{/css/transitions.css}">
+<style>
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+    /* Hide scrollbar for IE, Edge and Firefox */
+    .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+    }
+</style>
+</head>
+<body class="bg-gray-50 h-screen overflow-hidden antialiased flex flex-col">
+
+	<!-- Title Bar -->
+	<nav th:replace="~{fragments/fragmentsTitleBar :: title-bar}"></nav>
+
+	<div class="flex-1 flex flex-col md:flex-row w-full overflow-hidden">
+		<div class="hidden lg:flex lg:w-1/4 bg-brandDark dark:bg-slate-800 p-12 flex-col justify-between text-white border-r border-white/5 transition-colors duration-300">
+			<div>
+				<h2 class="text-5xl font-black leading-none mb-4">JOIN.</h2>
+				<p class="text-brandLight text-base font-bold opacity-90">Start
+					your journey with a few simple steps.</p>
+			</div>
+			<div
+				class="text-[10px] font-black tracking-[0.4em] opacity-40 uppercase">
+				EST. 2026</div>
+		</div>
+
+		<div class="w-full lg:w-3/4 p-4 lg:p-6 bg-white dark:bg-slate-900 flex flex-col justify-center transition-colors duration-300 overflow-y-auto no-scrollbar">
+			<div class="max-w-4xl w-full mx-auto master-card">
+				<div class="mb-2">
+					<h2 class="master-title tracking-tighter">Registration</h2>
+					<div class="w-16 h-1.5 bg-brand mt-2"></div>
+				</div>
+
+				<div th:if="${message}"
+					class="mb-4 p-3 bg-red-50 text-brandDark border border-brandLight/20 rounded-lg text-xs font-bold">
+					<p th:text="${message}"></p>
+				</div>
+
+				<form action="/user/register" method="post"
+					class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-1">
+					
+					<div class="col-span-1 md:col-span-2 master-form-group">
+						<label class="master-label">Username</label> 
+						<input type="text" name="username" class="master-input" />
+						<p th:if="${usernameError}" th:text="${usernameError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">First Name</label> 
+						<input type="text" name="firstname" class="master-input" />
+						<p th:if="${firstnameError}" th:text="${firstnameError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Last Name</label> 
+						<input type="text" name="lastname" class="master-input" />
+						<p th:if="${lastnameError}" th:text="${lastnameError}" class="master-error"></p>
+					</div>
+
+					<div class="col-span-1 md:col-span-2 master-form-group">
+						<label class="master-label">Email Address</label> 
+						<input type="email" name="email" class="master-input" />
+						<p th:if="${emailError}" th:text="${emailError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Password</label>
+						<input type="password" name="password" class="master-input" />
+						<p th:if="${passwordError}" th:text="${passwordError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Confirm Password</label> 
+						<input type="password" name="confirmPassword" class="master-input" />
+						<p th:if="${confirmPasswordError}" th:text="${confirmPasswordError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Birthdate</label>
+						<input type="date" name="birthdate" class="master-input" />
+						<p th:if="${birthdateError}" th:text="${birthdateError}" class="master-error"></p>
+					</div>
+
+					<div class="master-form-group">
+						<label class="master-label">Gender</label>
+						<select name="gender" class="master-input master-select">
+							<option value="" disabled selected>Select</option>
+							<option value="Male">Male</option>
+							<option value="Female">Female</option>
+						</select>
+						<p th:if="${genderError}" th:text="${genderError}" class="master-error"></p>
+					</div>
+
+					<div class="col-span-1 md:col-span-2 pt-0 flex flex-col md:flex-row gap-6 items-center">
+						<button type="submit" class="master-btn-primary w-full md:w-auto px-16">
+							Register Now
+						</button>
+						<a th:href="@{/user/login}" class="master-label hover:text-brand transition-colors cursor-pointer" style="margin-bottom:0">
+							Already have an account? Login
+						</a>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+
+	<script th:src="@{/js/page_transitions.js}"></script>
+</body>
+</html>

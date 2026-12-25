@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="https://www.thymeleaf.org">
+<body>
+	<th:block th:fragment="main-nav">
+		<!-- We call the title-bar-base from fragmentsTitleBar and inject our links and logout buttons into it -->
+		<nav th:replace="~{fragments/fragmentsTitleBar :: title-bar-base(~{::#navLinks}, ~{::#navLogout})}">
+			
+			<!-- The Links to inject -->
+			<div id="navLinks" class="hidden md:flex items-center gap-8 font-bold text-sm">
+				<a th:href="@{/user/dashboard}"
+					class="hover:text-brandLight dark:hover:text-brandLight transition-colors">Dashboard</a>
+				
+				<a th:href="@{/user/tasks/all}"
+					class="hover:text-brandLight transition-colors">Tasks</a>
+				
+				<a th:href="@{/user/leaderboard}"
+					class="hover:text-brandLight transition-colors">Leaderboard</a>
+				
+				<th:block th:if="${userRole == 'ADMIN'}">
+					<a th:href="@{/admin/dashboard}"
+						class="hover:text-brandLight transition-colors text-yellow-300">Admin Panel</a>
+				</th:block>
+
+				<a th:href="@{/user/profile}"
+					class="hover:text-brandLight transition-colors">Profile</a>
+			</div>
+
+			<!-- The Logout Button to inject -->
+			<a id="navLogout" th:href="@{/user/logout}"
+				class="bg-brandDark hover:bg-white hover:text-brand px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all dark:bg-slate-800 dark:hover:bg-slate-700 dark:hover:text-brandLight">
+				Logout 
+			</a>
+
+		</nav>
+	</th:block>
+</body>
+</html>

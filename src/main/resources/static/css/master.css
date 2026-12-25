@@ -1,0 +1,166 @@
+/* Master Forms Style Sheet */
+
+:root {
+  --color-brand: #ef6055;
+  --color-brand-dark: #d94d42;
+  --color-brand-light: #f28077;
+  
+  /* Light Mode Defaults */
+  --bg-color: #f9fafb; /* gray-50 */
+  --card-bg: #ffffff; /* white */
+  --text-primary: #111827; /* gray-900 */
+  --text-secondary: #6b7280; /* gray-500 */
+  --text-muted: #9ca3af; /* gray-400 */
+  --border-color: #f3f4f6; /* gray-100 */
+  --input-bg: transparent;
+  --input-border: #f3f4f6;
+}
+
+.dark {
+  /* Dark Mode Overrides */
+  --bg-color: #0f172a; /* slate-900 */
+  --card-bg: #1e293b; /* slate-800 */
+  --text-primary: #f8fafc; /* slate-50 */
+  --text-secondary: #cbd5e1; /* slate-300 */
+  --text-muted: #94a3b8; /* slate-400 */
+  --border-color: #334155; /* slate-700 */
+  --input-bg: transparent;
+  --input-border: #475569; /* slate-600 */
+}
+
+/* Base Body Application */
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Generic Form Container (Card) */
+.master-card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border-radius: 1.5rem; /* 3xl */
+  padding: 2rem;
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.master-title {
+  color: var(--text-primary);
+  font-weight: 900;
+  font-size: 1.875rem; /* 3xl */
+  line-height: 2.25rem;
+}
+
+.master-subtitle {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Master Form Group */
+.master-form-group {
+  margin-bottom: 1.5rem;
+}
+
+/* Master Label */
+.master-label {
+  display: block;
+  font-size: 0.625rem; /* 10px */
+  font-weight: 900; /* font-black */
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  margin-bottom: 0.25rem;
+  transition: color 0.3s;
+}
+
+.master-form-group:focus-within .master-label {
+  color: var(--color-brand);
+}
+
+/* Master Input */
+.master-input {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: none;
+  border-bottom: 2px solid var(--input-border);
+  color: var(--text-primary);
+  font-size: 1.125rem; /* text-lg */
+  font-weight: 700;
+  padding: 0.5rem 0;
+  transition: border-color 0.3s, color 0.3s;
+}
+
+.master-input::placeholder {
+  color: var(--border-color);
+}
+
+.master-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-brand);
+}
+
+/* Master Select */
+.master-select {
+  appearance: none;
+}
+.master-select option {
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+}
+
+/* Master Primary Button */
+.master-btn-primary {
+  width: 100%;
+  background-color: var(--color-brand);
+  color: #ffffff;
+  font-weight: 900;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem; /* xl */
+  box-shadow: 0 10px 15px -3px rgba(239, 96, 85, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.master-btn-primary:hover {
+  background-color: var(--color-brand-dark);
+  transform: translateY(-2px);
+}
+
+.master-btn-primary:active {
+  transform: scale(0.97);
+}
+
+/* Master Link/Secondary */
+.master-link-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 2px solid var(--color-brand);
+  color: var(--color-brand);
+  font-weight: 700;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: all 0.3s;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.master-link-btn:hover {
+  background-color: var(--color-brand);
+  color: #ffffff;
+}
+
+.master-error {
+  font-size: 0.625rem; /* 10px */
+  color: var(--color-brand);
+  margin-top: 0.25rem;
+  font-weight: 700;
+}
